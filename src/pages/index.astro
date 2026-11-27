@@ -16,7 +16,7 @@ const portfolioProjects = await fetchPublishedPortfolioProjects();
 ---
 
 <Layout lang={lang}>
-  <Hero lang={lang} client:load />
+  <Hero lang={lang} client:idle />
 
   <About lang={lang} client:visible />
 
@@ -30,5 +30,5 @@ const portfolioProjects = await fetchPublishedPortfolioProjects();
 
   <Contact lang={lang} client:visible />
 
-  <Footer lang={lang} client:load />
+  <Footer lang={lang} client:visible />
 </Layout>

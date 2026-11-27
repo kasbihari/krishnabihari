@@ -11,42 +11,6 @@ import type { Project } from '../components/portfolio/ProjectCard';
 export const fallbackProjects: Project[] = [
   {
     id: '01',
-    category: 'AI Employee & Automation',
-    categoryKey: 'ai-employee-automation',
-    projectCategory: 'ai-automation',
-    title: 'Heyvelai',
-    context: 'Own product · 2026',
-    contextKey: 'own-product',
-    tagline:
-      'An AI-powered automation product designed to help businesses automate customer communication and repetitive workflows.',
-    description:
-      'An AI-powered automation product designed to help businesses automate customer communication and repetitive workflows.',
-    outcome:
-      'Commercial product in active development — AI-powered automation for customer communication and business workflows.',
-    architecture: [
-      'AI conversation',
-      'Communication channels',
-      'Business integrations',
-      'Workflow automation',
-      'Human handoff',
-    ],
-    stack: [
-      'TypeScript',
-      'Node.js',
-      'AI',
-      'Voice AI',
-      'APIs',
-      'Databases',
-      'Automation',
-    ],
-    link: '',
-    accent: 'var(--verde-ink)',
-    status: 'in-progress',
-    images: 'empty',
-  },
-
-  {
-    id: '02',
     category: 'Personal System & Web App',
     categoryKey: 'personal-system',
     projectCategory: 'web-development',
@@ -73,7 +37,7 @@ export const fallbackProjects: Project[] = [
   },
 
   {
-    id: '03',
+    id: '02',
     category: 'Full-Stack Web App',
     categoryKey: 'full-stack-web',
     projectCategory: 'web-development',
@@ -110,7 +74,7 @@ export const fallbackProjects: Project[] = [
   },
 
   {
-    id: '04',
+    id: '03',
     category: 'Full-Stack Data Platform',
     categoryKey: 'data-platform',
     projectCategory: 'web-development',

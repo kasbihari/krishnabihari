@@ -20,7 +20,7 @@ const slug = Astro.params.slug ?? '';
 
 // Old brand routes — redirect cleanly to the current canonical URL.
 if (slug === 'veyro-agent' || slug === 'veyxo') {
-  return Astro.redirect('/work/heyvelai');
+  return Astro.redirect('/#work');
 }
 
 const published = await fetchPublishedPortfolioProjects();

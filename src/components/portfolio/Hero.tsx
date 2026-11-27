@@ -507,36 +507,35 @@ export default function Hero({
           opacity: 0;
           transform:
             translateY(16px);
-          filter: blur(8px);
           animation:
             heroReveal
-            1100ms
+            700ms
             var(--ease-out)
             forwards;
         }
 
         .hero-delay-1 {
-          animation-delay: 120ms;
+          animation-delay: 60ms;
         }
 
         .hero-delay-2 {
-          animation-delay: 320ms;
+          animation-delay: 140ms;
         }
 
         .hero-delay-3 {
-          animation-delay: 620ms;
+          animation-delay: 240ms;
         }
 
         .hero-delay-4 {
-          animation-delay: 820ms;
+          animation-delay: 340ms;
         }
 
         .hero-delay-5 {
-          animation-delay: 1020ms;
+          animation-delay: 440ms;
         }
 
         .hero-delay-6 {
-          animation-delay: 1220ms;
+          animation-delay: 540ms;
         }
 
         @keyframes heroReveal {
@@ -544,14 +543,12 @@ export default function Hero({
             opacity: 0;
             transform:
               translateY(16px);
-            filter: blur(8px);
           }
 
           to {
             opacity: 1;
             transform:
               translateY(0);
-            filter: blur(0);
           }
         }
 

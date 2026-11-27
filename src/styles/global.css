@@ -946,18 +946,15 @@ a {
 [data-reveal] {
   opacity: 0;
   transform: translateY(22px);
-  filter: blur(6px);
   transition:
     opacity var(--dur-reveal) var(--ease-out),
-    transform var(--dur-reveal) var(--ease-out),
-    filter var(--dur-reveal) var(--ease-out);
+    transform var(--dur-reveal) var(--ease-out);
 }
 
 [data-reveal].is-visible,
 [data-reveal].revealed {
   opacity: 1;
   transform: none;
-  filter: blur(0);
 }
 
 [data-reveal='scale'] {
@@ -1063,7 +1060,6 @@ html.theme-transition *::after {
 @keyframes kb-route-out {
   to {
     opacity: 0;
-    filter: blur(6px);
     transform: scale(0.994);
   }
 }
@@ -1071,7 +1067,6 @@ html.theme-transition *::after {
 @keyframes kb-route-in {
   from {
     opacity: 0;
-    filter: blur(8px);
     transform: scale(1.006);
   }
 }
