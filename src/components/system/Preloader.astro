@@ -121,13 +121,13 @@
 
   .kb-preloader__ring-track {
     fill: none;
-    stroke: var(--line);
+    stroke: rgba(242, 240, 234, 0.1);
     stroke-width: 1.75;
   }
 
   .kb-preloader__ring-progress {
     fill: none;
-    stroke: var(--verde-ink);
+    stroke: #4e9b7e;
     stroke-width: 1.75;
     stroke-linecap: round;
     stroke-dasharray: 100;
@@ -153,7 +153,10 @@
     font-family: var(--font-mono);
     font-size: clamp(0.68rem, 1.3vw, 0.8rem);
     letter-spacing: 0.12em;
-    color: var(--text-faint);
+    /* The loader background is always deep black, so these are fixed
+       rather than themed: the light-theme tokens are dark greys and would
+       disappear against it. */
+    color: #96938d;
     font-variant-numeric: tabular-nums;
     margin-top: clamp(1rem, 2.5vh, 1.5rem);
     opacity: 1;
@@ -164,7 +167,7 @@
   }
 
   .kb-preloader__percent[data-ready='true'] {
-    color: var(--verde-ink);
+    color: #4e9b7e;
   }
 
   /* ── Cinematic exit ──
