@@ -14,11 +14,12 @@
  *    the critical fonts resolve (document.fonts.ready) and to 100% on
  *    reveal. The number eases toward each target so it reads as smooth
  *    without faking progress.
- *  - Reveal happens when fonts are ready AND a short minimum has elapsed;
- *    a hard timeout guarantees the site can never be stuck behind the
- *    loader. Repeat visitors (localStorage flag) get a shorter minimum.
- *    prefers-reduced-motion users get a static composition that clears as
- *    soon as fonts are ready.
+ *  - The sequence is always shown, on every visit. It is short enough to
+ *    read as an entrance rather than a wait: 900ms minimum, and the reveal
+ *    fires as soon as the webfonts have actually resolved so the page is
+ *    never uncovered mid-swap. A hard timeout guarantees the site can never
+ *    be stuck behind the loader. prefers-reduced-motion users get a static
+ *    composition that clears as soon as fonts are ready.
  *  - Exit: the ring expands outward and fades while the logo stays centered
  *    briefly, then the black background dissolves to reveal the homepage
  *    already rendered underneath — no blank frame.
@@ -69,6 +70,10 @@
     background: #050505;
     opacity: 1;
     visibility: visible;
+    /* Promoted once so the exit fade is composited rather than repainted
+       over the whole viewport. The element is removed from the DOM when the
+       fade finishes, so the layer does not outlive the sequence. */
+    will-change: opacity;
     transition:
       opacity 600ms var(--ease-out),
       visibility 0s linear 600ms;
@@ -244,23 +249,10 @@
     var el = document.getElementById('kb-preloader');
     if (!el) return;
 
-    /* Repeat visitors skip the sequence entirely: the loader is removed
-       during parse, before the first paint, so the page is immediately
-       usable. */
-    var seen = false;
-    try {
-      seen = window.localStorage.getItem('kb-preloader') === '1';
-    } catch (e) {
-      /* storage blocked — treat as first visit */
-    }
-    if (seen) {
-      if (el.parentNode) el.parentNode.removeChild(el);
-      return;
-    }
-
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var done = false;
-    var MAX = reduce ? 1200 : 2000;
+    var MAX = reduce ? 1200 : 2400;
+    var MIN = reduce ? 0 : 900;
 
     var ring = el.querySelector('.kb-preloader__ring-progress');
     var percent = el.querySelector('.kb-preloader__percent');
@@ -301,11 +293,6 @@
     function reveal() {
       if (done) return;
       done = true;
-      try {
-        window.localStorage.setItem('kb-preloader', '1');
-      } catch (e) {
-        /* ignore */
-      }
       setProgress(100);
       if (percent) percent.setAttribute('data-ready', 'true');
       setTimeout(function () {
@@ -321,13 +308,36 @@
     /* JS is in control now; the CSS fallback is no longer needed. */
     el.style.animation = 'none';
 
-    var MIN = 500; /* first visit — short, the entrance still reads */
-    if (reduce) MIN = 0;
+    /* The Google Fonts stylesheet is loaded without blocking render, so it
+       may still be in flight when this runs. Waiting for it first keeps
+       document.fonts.ready honest: otherwise it can resolve while no font
+       request exists yet, and the page would be uncovered mid-swap. */
+    var fontsLink = document.getElementById('kb-fonts');
 
-    var fontsReady =
-      document.fonts && document.fonts.ready
+    var cssReady = new Promise(function (resolve) {
+      if (!fontsLink || fontsLink.sheet) {
+        resolve();
+        return;
+      }
+
+      var settled = false;
+
+      function settle() {
+        if (settled) return;
+        settled = true;
+        resolve();
+      }
+
+      fontsLink.addEventListener('load', settle);
+      fontsLink.addEventListener('error', settle);
+      setTimeout(settle, 1500);
+    });
+
+    var fontsReady = cssReady.then(function () {
+      return document.fonts && document.fonts.ready
         ? document.fonts.ready
         : Promise.resolve();
+    });
 
     /* The ring reflects real readiness: critical fonts loaded → 70%. */
     fontsReady.then(function () {
