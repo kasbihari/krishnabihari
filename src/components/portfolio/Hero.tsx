@@ -177,13 +177,6 @@ export default function Hero({
             </a>
 
             <a
-              href="/client"
-              className="btn-secondary"
-            >
-              {t.hero.clientPortal}
-            </a>
-
-            <a
               href="#contact"
               className="hero-link"
             >

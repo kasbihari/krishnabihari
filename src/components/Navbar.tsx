@@ -6,7 +6,7 @@
   control cluster.
 
   Activating the mark expands the header into a single glass surface that holds
-  everything — the four section links, the client portal and the language and
+  everything — the four section links and the language and
   theme pickers. The mark stays inside that surface, so the open state reads as
   one object rather than a logo plus a menu plus some stray buttons.
 
@@ -15,7 +15,6 @@
   collapsed keeps its controls out of the tab order.
 */
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ArrowUpRight } from 'lucide-react';
 import { useI18n } from '../lib/client/i18n-store';
 import type { Lang } from '../i18n';
 import ThemeSwitcher from './ThemeSwitcher';
@@ -118,11 +117,6 @@ export default function Navbar({ lang: initialLang = 'en' }: { lang?: Lang }) {
             </nav>
 
             <div className="kb-nav__tools">
-              <a href="/client" className="kb-nav__portal">
-                {t.nav.clientPortal}
-                <ArrowUpRight size={12} strokeWidth={2} aria-hidden="true" />
-              </a>
-
               <div className="kb-nav__pickers">
                 <ThemeSwitcher
                   ariaLabel={t.nav.switchTheme}
@@ -310,34 +304,6 @@ export default function Navbar({ lang: initialLang = 'en' }: { lang?: Lang }) {
           border-top: 1px solid var(--line-soft);
         }
 
-        .kb-nav__portal {
-          display: inline-flex;
-          align-items: center;
-          gap: 0.35rem;
-          min-height: 40px;
-          padding: 0 0.95rem;
-          border-radius: var(--radius-pill);
-          border: 1px solid var(--glass-border);
-          background: var(--glass-1);
-          font-family: var(--font-body);
-          font-size: 0.7rem;
-          font-weight: 600;
-          letter-spacing: 0.12em;
-          text-transform: uppercase;
-          color: var(--verde-ink);
-          white-space: nowrap;
-          transition:
-            color var(--dur-base) var(--ease-out),
-            border-color var(--dur-base) var(--ease-out),
-            background var(--dur-base) var(--ease-out);
-        }
-
-        .kb-nav__portal:hover {
-          color: var(--text);
-          border-color: var(--glass-border-hover);
-          background: var(--glass-2);
-        }
-
         .kb-nav__pickers {
           display: flex;
           align-items: center;
@@ -369,11 +335,6 @@ export default function Navbar({ lang: initialLang = 'en' }: { lang?: Lang }) {
 
           .kb-nav__tools {
             justify-content: center;
-          }
-
-          .kb-nav__portal {
-            justify-content: center;
-            width: 100%;
           }
 
           .kb-nav__pickers {
