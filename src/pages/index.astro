@@ -5,14 +5,17 @@ import About from '../components/portfolio/About';
 import Projects from '../components/portfolio/Projects';
 import Skills from '../components/portfolio/Skills';
 import Journey from '../components/portfolio/Journey';
-import ClientPortalSection from '../components/portfolio/ClientPortalSection';
 import Contact from '../components/portfolio/Contact';
 import Footer from '../components/Footer';
-import { fetchPublishedPortfolioProjects } from '../lib/server/portfolio';
-import { getLangFromCookies } from '../i18n/server';
+import { getPortfolioProjects } from '../lib/portfolio-data';
+import { DEFAULT_LANG } from '../i18n';
 
-const lang = getLangFromCookies(Astro.cookies);
-const portfolioProjects = await fetchPublishedPortfolioProjects();
+// Fully static: rendered once at build time. The islands adopt the visitor's
+// saved language on hydration via the cookie-backed i18n store.
+export const prerender = true;
+
+const lang = DEFAULT_LANG;
+const portfolioProjects = await getPortfolioProjects();
 ---
 
 <Layout lang={lang}>
@@ -25,8 +28,6 @@ const portfolioProjects = await fetchPublishedPortfolioProjects();
   <Skills lang={lang} client:visible />
 
   <Journey lang={lang} client:visible />
-
-  <ClientPortalSection lang={lang} client:visible />
 
   <Contact lang={lang} client:visible />
 

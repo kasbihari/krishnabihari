@@ -104,10 +104,11 @@ export default function Projects({
           </div>
         </div>
 
-        {/* Projects — square tile gallery.
-            Mobile 2 · tablet 3 · desktop 4. The breakpoints are chosen so
-            cards never shrink below a comfortable gallery size; wide
-            displays keep 4 columns and grow the tiles instead. */}
+        {/* Projects — centered card gallery.
+            Mobile 1 · tablet 2 · desktop 3. Cards keep a fixed column width
+            and the row is centered, so an incomplete last row (e.g. 3
+            projects on a 2-column tablet) sits on the axis instead of
+            hanging to the left. */}
         <div className="pj-grid">
           {filtered.length === 0 && <div className="pj-empty">{w.empty}</div>}
 
@@ -185,30 +186,43 @@ export default function Projects({
         }
 
         /* ── Grid ──
-           2 columns from the smallest phone; 3 from tablet width; 4 from
-           laptop width. Between breakpoints the tiles simply grow, so the
-           square rhythm stays consistent on every screen. */
+           Flex-wrap instead of CSS grid so every row — including a partial
+           last row — is centered. Column widths are derived from the gap so
+           the cards line up exactly at 1 / 2 / 3 columns. */
         .pj-grid {
-          display: grid;
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-          gap: clamp(0.9rem, 2.2vw, 2rem);
-          align-items: start;
+          --pj-gap: clamp(1.25rem, 2.6vw, 2.25rem);
+          display: flex;
+          flex-wrap: wrap;
+          justify-content: center;
+          align-items: flex-start;
+          gap: var(--pj-gap);
+          width: 100%;
+          max-width: 78rem;
+          margin-inline: auto;
         }
 
-        @media (min-width: 768px) {
-          .pj-grid {
-            grid-template-columns: repeat(3, minmax(0, 1fr));
+        .pj-grid > .pj-card {
+          flex: 0 1 100%;
+          width: 100%;
+          max-width: 34rem;
+        }
+
+        @media (min-width: 720px) {
+          .pj-grid > .pj-card {
+            flex-basis: calc((100% - var(--pj-gap)) / 2);
+            max-width: calc((100% - var(--pj-gap)) / 2);
           }
         }
 
-        @media (min-width: 1200px) {
-          .pj-grid {
-            grid-template-columns: repeat(4, minmax(0, 1fr));
+        @media (min-width: 1100px) {
+          .pj-grid > .pj-card {
+            flex-basis: calc((100% - 2 * var(--pj-gap)) / 3);
+            max-width: calc((100% - 2 * var(--pj-gap)) / 3);
           }
         }
 
         .pj-empty {
-          grid-column: 1 / -1;
+          width: 100%;
           padding: 4rem 0;
           text-align: center;
           color: var(--text-faint);

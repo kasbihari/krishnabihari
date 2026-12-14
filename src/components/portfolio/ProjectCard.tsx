@@ -70,7 +70,7 @@ type ProjectCardProps = {
 };
 
 /**
- * A single square project tile. The media is the dominant element; the
+ * A single portrait (4:5) project tile. The media is the dominant element; the
  * caption (category + title) sits over a soft scrim at the bottom. Clicking
  * the tile expands the detail panel below it (slideshow, overview, stack,
  * links) without leaving the grid.
@@ -330,18 +330,56 @@ export default function ProjectCard({
           border-radius: var(--radius-lg);
           background: var(--surface);
           overflow: hidden;
+          box-shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset;
           transition:
+            opacity var(--dur-reveal) var(--ease-out),
             border-color var(--dur-base) var(--ease-out),
-            transform var(--dur-base) var(--ease-out);
+            box-shadow var(--dur-slow) var(--ease-out),
+            transform var(--dur-slow) var(--ease-out);
         }
 
-        .pj-card:hover {
+        /* Soft accent rim that fades in on hover / focus. */
+        .pj-card::after {
+          content: '';
+          position: absolute;
+          inset: 0;
+          z-index: 3;
+          border-radius: inherit;
+          pointer-events: none;
+          box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--verde-ink) 38%, transparent);
+          opacity: 0;
+          transition: opacity var(--dur-base) var(--ease-out);
+        }
+
+        .pj-card:hover,
+        .pj-card:focus-within {
           border-color: var(--glass-border-hover);
-          transform: translateY(-2px);
+          transform: translateY(-6px);
+          box-shadow:
+            0 24px 48px -24px rgba(0, 0, 0, 0.55),
+            0 8px 20px -12px color-mix(in srgb, var(--verde-ink) 30%, transparent);
+        }
+
+        .pj-card:hover::after,
+        .pj-card:focus-within::after,
+        .pj-card[data-open='true']::after {
+          opacity: 1;
         }
 
         .pj-card[data-open='true'] {
           border-color: var(--glass-border-hover);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .pj-card,
+          .pj-card:hover,
+          .pj-card:focus-within {
+            transform: none;
+          }
+
+          .pj-card:hover .pj-cover__img {
+            transform: none;
+          }
         }
 
         /* ── Square tile — cover + caption ──
@@ -352,7 +390,7 @@ export default function ProjectCard({
            panel content. */
         .pj-tile {
           position: relative;
-          aspect-ratio: 1 / 1;
+          aspect-ratio: 4 / 5;
         }
 
         .pj-cover {
@@ -375,7 +413,7 @@ export default function ProjectCard({
         }
 
         .pj-card:hover .pj-cover__img {
-          transform: scale(1.04);
+          transform: scale(1.06);
         }
 
         /* Typographic plate for projects without media. The mark sits in
@@ -384,7 +422,7 @@ export default function ProjectCard({
           display: flex;
           align-items: flex-start;
           justify-content: center;
-          padding-top: 16%;
+          padding-top: 18%;
           background:
             radial-gradient(
               120% 120% at 50% 0%,
@@ -392,15 +430,34 @@ export default function ProjectCard({
               transparent 70%
             ),
             var(--surface);
+          transition: background var(--dur-slow) var(--ease-out);
+        }
+
+        .pj-card:hover .pj-cover[data-empty='true'] {
+          background:
+            radial-gradient(
+              120% 120% at 50% 0%,
+              color-mix(in srgb, var(--verde-ink) 22%, transparent),
+              transparent 72%
+            ),
+            var(--surface);
         }
 
         .pj-cover__mark {
           font-family: var(--font-display);
-          font-size: clamp(2.5rem, 6vw, 3.75rem);
+          font-size: clamp(3.5rem, 8vw, 5.25rem);
           font-style: italic;
           letter-spacing: -0.03em;
           color: var(--text-faint);
           opacity: 0.5;
+          transition:
+            opacity var(--dur-base) var(--ease-out),
+            transform var(--dur-slow) var(--ease-out);
+        }
+
+        .pj-card:hover .pj-cover__mark {
+          opacity: 0.75;
+          transform: translateY(-4px) scale(1.04);
         }
 
         /* ── Tile metadata ── */
@@ -441,8 +498,8 @@ export default function ProjectCard({
           z-index: 2;
           display: flex;
           flex-direction: column;
-          gap: 0.45rem;
-          padding: clamp(1.1rem, 2.2vw, 1.6rem);
+          gap: 0.6rem;
+          padding: clamp(1.35rem, 2.4vw, 1.9rem);
           background: linear-gradient(
             180deg,
             transparent 0%,
@@ -492,9 +549,9 @@ export default function ProjectCard({
 
         .pj-title {
           font-family: var(--font-display);
-          font-size: clamp(1.05rem, 1.8vw, 1.4rem);
+          font-size: clamp(1.4rem, 2.2vw, 1.85rem);
           font-weight: 400;
-          line-height: 1.15;
+          line-height: 1.12;
           letter-spacing: -0.02em;
           color: var(--on-accent);
           transition: color var(--dur-base) var(--ease-out);
@@ -507,10 +564,11 @@ export default function ProjectCard({
         .pj-desc {
           color: var(--on-accent);
           opacity: 0.78;
-          font-size: 0.8rem;
-          line-height: 1.55;
+          font-size: 0.88rem;
+          line-height: 1.6;
+          max-width: 46ch;
           display: -webkit-box;
-          -webkit-line-clamp: 2;
+          -webkit-line-clamp: 3;
           -webkit-box-orient: vertical;
           overflow: hidden;
         }
@@ -556,8 +614,8 @@ export default function ProjectCard({
           flex: none;
           align-items: center;
           justify-content: center;
-          width: 30px;
-          height: 30px;
+          width: 36px;
+          height: 36px;
           border-radius: 50%;
           border: 1px solid rgba(255, 255, 255, 0.18);
           background: rgba(8, 8, 8, 0.35);
@@ -713,22 +771,16 @@ export default function ProjectCard({
            On phones the tiles are narrow; keep the caption readable by
            tightening the rhythm and letting the description breathe. */
         @media (max-width: 480px) {
+          .pj-tile {
+            aspect-ratio: 4 / 5;
+          }
+
           .pj-caption {
-            gap: 0.35rem;
-            padding: 0.9rem;
+            padding: 1.15rem;
           }
 
           .pj-desc {
-            -webkit-line-clamp: 1;
-          }
-
-          .pj-context {
-            display: none;
-          }
-
-          .pj-expand {
-            width: 26px;
-            height: 26px;
+            -webkit-line-clamp: 2;
           }
         }
       `}} />
