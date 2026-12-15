@@ -1,0 +1,7 @@
+{"shots":[
+ {"name":"cloud","js":"window.__PARTICLE_LOGO__.freeze(true); window.__PARTICLE_LOGO__.seek(.6); window.__PARTICLE_LOGO__.getState()","settle_ms":300},
+ {"name":"formation","js":"window.__PARTICLE_LOGO__.seek(4); window.__PARTICLE_LOGO__.getState()","settle_ms":300},
+ {"name":"formed","js":"window.__PARTICLE_LOGO__.seek(9); window.__PARTICLE_LOGO__.getState()","settle_ms":300},
+ {"name":"interaction","js":"window.__PARTICLE_LOGO__.freeze(false); document.querySelector('[data-particle-stage]').dispatchEvent(new PointerEvent('pointermove',{clientX:innerWidth*.40,clientY:innerHeight*.43,pointerType:'mouse',bubbles:true})); new Promise(r=>setTimeout(()=>r(window.__PARTICLE_LOGO__.getState()),700))","settle_ms":200},
+ {"name":"recovered","js":"document.querySelector('[data-particle-stage]').dispatchEvent(new PointerEvent('pointerleave',{pointerType:'mouse'})); new Promise(r=>setTimeout(()=>r(window.__PARTICLE_LOGO__.getState()),1500))","settle_ms":200}
+]}

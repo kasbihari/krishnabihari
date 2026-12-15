@@ -1,0 +1,55 @@
+{
+  "scope": "Qualitative particle-logo visual fidelity, not photorealism. Material/lighting axes rate sprite readability and controlled luminance; PBR props, HDRI and physical lights are intentionally inapplicable.",
+  "views": [
+    {
+      "name": "formed",
+      "reference": "docs/particle-logo/reference.png",
+      "capture": "/home/ubuntu/particle-logo-review/docs/compare_formed.png",
+      "scores": {
+        "geometry": 9,
+        "objects": 9,
+        "materials": 9,
+        "lighting": 8,
+        "camera_match": 9,
+        "artifacts": 9
+      },
+      "notes": "Original curved silhouette and interior negative spaces retained; identical source-pixel coordinates, no substitute symbol. Front-facing enlarged composition; solid white intentionally becomes thousands of separate white dots. Tiny halos stay local. No missing elements or visible rendering artifacts. Not pixel-identical to the solid-fill raster: particles have gaps and subpixel idle motion."
+    },
+    {
+      "name": "cloud",
+      "reference": "docs/particle-logo/reference.png",
+      "capture": "/home/ubuntu/particle-logo-review/docs/compare_cloud.png",
+      "scores": {
+        "geometry": 8,
+        "objects": 9,
+        "materials": 9,
+        "lighting": 8,
+        "camera_match": 9,
+        "artifacts": 9
+      },
+      "notes": "Opening cloud is intentionally dispersed rather than a logo; the same particle population subsequently forms the reference. More centralized and legible after first-pass refinement."
+    },
+    {
+      "name": "interaction",
+      "reference": "docs/particle-logo/reference.png",
+      "capture": "/home/ubuntu/particle-logo-review/docs/compare_interaction.png",
+      "scores": {
+        "geometry": 9,
+        "objects": 9,
+        "materials": 9,
+        "lighting": 8,
+        "camera_match": 9,
+        "artifacts": 9
+      },
+      "notes": "Small localized repulsion visible near upper-left curve, remainder of mark unchanged. Full-quality recovery capture restores the reference shape. Only gentle parallel camera shift, no face rotation."
+    }
+  ],
+  "first_pass_corrections": [
+    "Replaced accidentally static weight-900 font with verified variable Playfair WOFF2.",
+    "Increased minimum sprite size for mobile clarity.",
+    "Concentrated opening cloud and modestly increased individual-dot luminance."
+  ],
+  "outstanding": [
+    "No physical handset/Safari measurements. Scores are visual review judgments, not objective performance measurements."
+  ]
+}
