@@ -1,0 +1,541 @@
+{
+ "page": "index.html",
+ "query": "quality=high&inspect=1",
+ "size": [
+  1440,
+  900
+ ],
+ "seconds": 26.0,
+ "custom_inputs": true,
+ "failed_requests": [],
+ "shots": [
+  {
+   "name": "cloud",
+   "info": {
+    "quality": "high",
+    "renderer": "ANGLE (NVIDIA, Vulkan 1.4.312 (NVIDIA NVIDIA A10G (0x00002237)), NVIDIA)",
+    "count": 12625,
+    "requested": 12000,
+    "elapsed": 0.6,
+    "phase": "A field of possibility",
+    "reducedMotion": false,
+    "paused": false,
+    "frozen": true,
+    "disposed": false,
+    "progress": 0,
+    "force": 0,
+    "pointer": [
+     0.8393136331369712,
+     -0.5901595431958797
+    ],
+    "camera": [
+     3.4938363898959837e-31,
+     -3.93518244414231e-31,
+     10
+    ],
+    "width": 1440,
+    "height": 900,
+    "worldWidth": 10.56,
+    "worldHeight": 6.6,
+    "dpr": 1,
+    "frame": 2714,
+    "sourceBounds": [
+     179,
+     184,
+     614,
+     604
+    ],
+    "foreground": 79596,
+    "errors": [],
+    "render": {
+     "frame": 2714,
+     "calls": 1,
+     "triangles": 0,
+     "points": 12625,
+     "lines": 0
+    },
+    "memory": {
+     "geometries": 1,
+     "textures": 0
+    }
+   }
+  },
+  {
+   "name": "formation",
+   "info": {
+    "quality": "high",
+    "renderer": "ANGLE (NVIDIA, Vulkan 1.4.312 (NVIDIA NVIDIA A10G (0x00002237)), NVIDIA)",
+    "count": 12625,
+    "requested": 12000,
+    "elapsed": 4,
+    "phase": "Finding form",
+    "reducedMotion": false,
+    "paused": false,
+    "frozen": true,
+    "disposed": false,
+    "progress": 0.4754098360655738,
+    "force": 0,
+    "pointer": [
+     0.8393136331369712,
+     -0.5901595431958797
+    ],
+    "camera": [
+     3.4938363898959837e-31,
+     -3.93518244414231e-31,
+     10
+    ],
+    "width": 1440,
+    "height": 900,
+    "worldWidth": 10.56,
+    "worldHeight": 6.6,
+    "dpr": 1,
+    "frame": 2715,
+    "sourceBounds": [
+     179,
+     184,
+     614,
+     604
+    ],
+    "foreground": 79596,
+    "errors": [],
+    "render": {
+     "frame": 2715,
+     "calls": 1,
+     "triangles": 0,
+     "points": 12625,
+     "lines": 0
+    },
+    "memory": {
+     "geometries": 1,
+     "textures": 0
+    }
+   }
+  },
+  {
+   "name": "formed",
+   "info": {
+    "quality": "high",
+    "renderer": "ANGLE (NVIDIA, Vulkan 1.4.312 (NVIDIA NVIDIA A10G (0x00002237)), NVIDIA)",
+    "count": 12625,
+    "requested": 12000,
+    "elapsed": 9,
+    "phase": "Every point, in place",
+    "reducedMotion": false,
+    "paused": false,
+    "frozen": true,
+    "disposed": false,
+    "progress": 1,
+    "force": 0,
+    "pointer": [
+     0.8393136331369712,
+     -0.5901595431958797
+    ],
+    "camera": [
+     3.4938363898959837e-31,
+     -3.93518244414231e-31,
+     10
+    ],
+    "width": 1440,
+    "height": 900,
+    "worldWidth": 10.56,
+    "worldHeight": 6.6,
+    "dpr": 1,
+    "frame": 2716,
+    "sourceBounds": [
+     179,
+     184,
+     614,
+     604
+    ],
+    "foreground": 79596,
+    "errors": [],
+    "render": {
+     "frame": 2716,
+     "calls": 1,
+     "triangles": 0,
+     "points": 12625,
+     "lines": 0
+    },
+    "memory": {
+     "geometries": 1,
+     "textures": 0
+    }
+   }
+  },
+  {
+   "name": "interaction",
+   "info": {
+    "quality": "high",
+    "renderer": "ANGLE (NVIDIA, Vulkan 1.4.312 (NVIDIA NVIDIA A10G (0x00002237)), NVIDIA)",
+    "count": 12625,
+    "requested": 12000,
+    "elapsed": 9.683399999999992,
+    "phase": "Every point, in place",
+    "reducedMotion": false,
+    "paused": false,
+    "frozen": false,
+    "disposed": false,
+    "progress": 1,
+    "force": 0.9940567550090529,
+    "pointer": [
+     -1.0559999999999998,
+     0.462
+    ],
+    "camera": [
+     -0.004792099624501131,
+     0.0033544697371507906,
+     10
+    ],
+    "width": 1440,
+    "height": 900,
+    "worldWidth": 10.56,
+    "worldHeight": 6.6,
+    "dpr": 1,
+    "frame": 2758,
+    "sourceBounds": [
+     179,
+     184,
+     614,
+     604
+    ],
+    "foreground": 79596,
+    "errors": [],
+    "render": {
+     "frame": 2758,
+     "calls": 1,
+     "triangles": 0,
+     "points": 12625,
+     "lines": 0
+    },
+    "memory": {
+     "geometries": 1,
+     "textures": 0
+    }
+   }
+  },
+  {
+   "name": "recovered",
+   "info": {
+    "quality": "high",
+    "renderer": "ANGLE (NVIDIA, Vulkan 1.4.312 (NVIDIA NVIDIA A10G (0x00002237)), NVIDIA)",
+    "count": 12625,
+    "requested": 12000,
+    "elapsed": 11.449899999999959,
+    "phase": "Every point, in place",
+    "reducedMotion": false,
+    "paused": false,
+    "frozen": false,
+    "disposed": false,
+    "progress": 1,
+    "force": 1.3016347985786925e-05,
+    "pointer": [
+     -1.0559999999999998,
+     0.462
+    ],
+    "camera": [
+     -5.760083323060731e-05,
+     4.032058326142512e-05,
+     10
+    ],
+    "width": 1440,
+    "height": 900,
+    "worldWidth": 10.56,
+    "worldHeight": 6.6,
+    "dpr": 1,
+    "frame": 2864,
+    "sourceBounds": [
+     179,
+     184,
+     614,
+     604
+    ],
+    "foreground": 79596,
+    "errors": [],
+    "render": {
+     "frame": 2864,
+     "calls": 1,
+     "triangles": 0,
+     "points": 12625,
+     "lines": 0
+    },
+    "memory": {
+     "geometries": 1,
+     "textures": 0
+    }
+   }
+  }
+ ],
+ "checks": {
+  "loaded": {
+   "level": "PASS",
+   "ok": true,
+   "why": ""
+  },
+  "gpu": {
+   "level": "PASS",
+   "ok": true,
+   "why": "ANGLE (NVIDIA, Vulkan 1.4.312 (NVIDIA NVIDIA A10G (0x00002237)), NVIDIA)"
+  },
+  "no_errors": {
+   "level": "PASS",
+   "ok": true,
+   "why": ""
+  },
+  "smooth": {
+   "level": "PASS",
+   "ok": true,
+   "why": "median 59.9 fps, 0.0% of 1379 frames over 25 ms, 0 over 100 ms, worst 17 ms"
+  },
+  "headroom": {
+   "level": "PASS",
+   "ok": true,
+   "why": "median 0.7 ms a frame with the 60 Hz cap off (p95 2.5 ms), 23.8 times the 60 fps budget: room for heavier rendering, such as shadows, resolution, density or post-processing"
+  },
+  "exposure": {
+   "level": "PASS",
+   "ok": true,
+   "why": ""
+  },
+  "not_frozen": {
+   "level": "PASS",
+   "ok": true,
+   "why": "up to 12.3% of the picture changed between stills"
+  },
+  "shots": {
+   "level": "PASS",
+   "ok": true,
+   "why": ""
+  },
+  "phone_frame": {
+   "level": "PASS",
+   "ok": true,
+   "why": "phone/play.jpg reads (mean 0.038, spread 0.082) as a phone sees it"
+  },
+  "phone_errors": {
+   "level": "PASS",
+   "ok": true,
+   "why": ""
+  }
+ },
+ "load_s": 4.2,
+ "renderer": "ANGLE (NVIDIA, Vulkan 1.4.312 (NVIDIA NVIDIA A10G (0x00002237)), NVIDIA)",
+ "from_game_canvas": true,
+ "canvas": [
+  1440,
+  900
+ ],
+ "hook": null,
+ "started_by": "Enter",
+ "drawn": {
+  "frames": 1440,
+  "seconds": 23.98
+ },
+ "state_trace": [
+  {
+   "t": 0.0,
+   "state": "null"
+  },
+  {
+   "t": 1.0,
+   "state": "null"
+  },
+  {
+   "t": 2.0,
+   "state": "null"
+  },
+  {
+   "t": 3.0,
+   "state": "null"
+  },
+  {
+   "t": 4.0,
+   "state": "null"
+  },
+  {
+   "t": 5.0,
+   "state": "null"
+  },
+  {
+   "t": 6.0,
+   "state": "null"
+  },
+  {
+   "t": 7.0,
+   "state": "null"
+  },
+  {
+   "t": 8.0,
+   "state": "null"
+  },
+  {
+   "t": 9.0,
+   "state": "null"
+  },
+  {
+   "t": 10.0,
+   "state": "null"
+  },
+  {
+   "t": 11.0,
+   "state": "null"
+  },
+  {
+   "t": 12.0,
+   "state": "null"
+  },
+  {
+   "t": 13.0,
+   "state": "null"
+  },
+  {
+   "t": 14.0,
+   "state": "null"
+  },
+  {
+   "t": 15.0,
+   "state": "null"
+  },
+  {
+   "t": 16.0,
+   "state": "null"
+  },
+  {
+   "t": 17.0,
+   "state": "null"
+  },
+  {
+   "t": 18.0,
+   "state": "null"
+  },
+  {
+   "t": 19.0,
+   "state": "null"
+  },
+  {
+   "t": 20.0,
+   "state": "null"
+  },
+  {
+   "t": 21.0,
+   "state": "null"
+  },
+  {
+   "t": 22.0,
+   "state": "null"
+  },
+  {
+   "t": 23.0,
+   "state": "null"
+  },
+  {
+   "t": 24.0,
+   "state": "null"
+  },
+  {
+   "t": 25.0,
+   "state": "null"
+  }
+ ],
+ "clip": {
+  "frames": 359,
+  "seconds": 5.97,
+  "delivered_fps": 60.0
+ },
+ "game_errors": [],
+ "phone": {
+  "size": [
+   390,
+   844
+  ],
+  "cpu_slowdown": 4,
+  "failed_requests": [],
+  "stills_light": [
+   {
+    "file": "boot.jpg",
+    "mean": 0.029,
+    "spread": 0.043
+   },
+   {
+    "file": "play.jpg",
+    "mean": 0.038,
+    "spread": 0.082
+   }
+  ],
+  "load_s": 3.4,
+  "renderer": "ANGLE (NVIDIA, Vulkan 1.4.312 (NVIDIA NVIDIA A10G (0x00002237)), NVIDIA)",
+  "from_game_canvas": true,
+  "canvas": [
+   390,
+   844
+  ],
+  "started_by": "Enter",
+  "game_errors": [],
+  "skipped_media": [],
+  "aborted_requests": [],
+  "console_errors": [],
+  "console_warnings": []
+ },
+ "headroom": {
+  "frames": 3580,
+  "median_ms": 0.7,
+  "p95_ms": 2.5
+ },
+ "console_errors": [],
+ "skipped_media": [],
+ "aborted_requests": [],
+ "console_warnings": [],
+ "frames": {
+  "count": 1379,
+  "median_fps": 59.9,
+  "fps": 60.0,
+  "p95_ms": 16.7,
+  "late_share": 0.0,
+  "over_100ms": 0,
+  "max_ms": 16.8,
+  "slowest": []
+ },
+ "stills_light": [
+  {
+   "file": "t002.9.jpg",
+   "mean": 0.028,
+   "spread": 0.038
+  },
+  {
+   "file": "t005.8.jpg",
+   "mean": 0.037,
+   "spread": 0.081
+  },
+  {
+   "file": "t008.7.jpg",
+   "mean": 0.039,
+   "spread": 0.087
+  },
+  {
+   "file": "t011.6.jpg",
+   "mean": 0.039,
+   "spread": 0.087
+  },
+  {
+   "file": "t014.4.jpg",
+   "mean": 0.039,
+   "spread": 0.087
+  },
+  {
+   "file": "t017.3.jpg",
+   "mean": 0.028,
+   "spread": 0.034
+  },
+  {
+   "file": "t020.2.jpg",
+   "mean": 0.032,
+   "spread": 0.055
+  },
+  {
+   "file": "t023.1.jpg",
+   "mean": 0.039,
+   "spread": 0.087
+  }
+ ],
+ "ok": true,
+ "total_s": 80.5
+}

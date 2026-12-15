@@ -1,0 +1,46 @@
+---
+import ParticleLogo from '../../components/system/ParticleLogo.astro';
+export const prerender = true;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="theme-color" content="#050507" />
+    <meta name="description" content="An isolated study in form and motion. The original Krishna Bihari mark, assembled from individual particles." />
+    <title>Form / A particle study — Krishna Bihari</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" href="/fonts/particle-logo/playfair-latin.woff2?v=2" as="font" type="font/woff2" crossorigin />
+  </head>
+  <body>
+    <main>
+      <ParticleLogo />
+      <header class="study-header">
+        <span class="signature">Krishna Bihari</span>
+        <span class="edition">A study in form <span aria-hidden="true">/</span> 01</span>
+      </header>
+      <footer class="study-footer"><span class="foot-dot" aria-hidden="true"></span><span class="desktop-hint">Move gently. Leave a trace.</span><span class="touch-hint">Touch gently. Leave a trace.</span></footer>
+    </main>
+    <style is:global>
+      @font-face { font-family:Amsterdam; src:url('/fonts/Amsterdam.ttf') format('truetype'); font-weight:400; font-display:swap; }
+      @font-face { font-family:'Particle Playfair'; src:url('/fonts/particle-logo/playfair-latin.woff2?v=2') format('woff2'); font-weight:400 900; font-display:swap; }
+      :root { color-scheme:dark; --particle-font:'Particle Playfair',Georgia,serif; }
+      * { box-sizing:border-box; }
+      html,body { margin:0; background:#050507; color:#e9e4e1; }
+      body { font-family:var(--particle-font); }
+      main { position:relative; width:100%; height:100svh; min-height:320px; overflow:hidden; }
+      .study-header { position:absolute; inset:0 0 auto; padding:clamp(28px,4vw,56px) clamp(26px,4vw,64px); display:flex; align-items:center; justify-content:space-between; pointer-events:none; }
+      .signature { font:400 clamp(14px,1.6vw,20px)/1 Amsterdam,cursive; padding-top:12px; color:#ded9d8; }
+      .edition { color:#949096; font-size:13px; letter-spacing:.035em; }
+      .edition span { margin:0 12px; color:#5e555c; }
+      .study-footer { position:absolute; bottom:48px; left:clamp(26px,4vw,64px); display:flex; gap:10px; align-items:center; pointer-events:none; font-size:13px; color:#938d94; }
+      .foot-dot { width:4px; height:4px; background:#9B2335; border-radius:100%; }
+      .touch-hint { display:none; }
+      @media(pointer:coarse) { .desktop-hint { display:none; } .touch-hint { display:inline; } }
+      @media(max-width:600px) { .study-header { padding-top:32px; } .signature { font-size:15px; } .edition { font-size:11px; max-width:96px; text-align:right; line-height:1.7; } .edition span { margin:0 5px; } .study-footer { bottom:98px; left:0; width:100%; justify-content:center; font-size:12px; } }
+      @media(prefers-reduced-motion:reduce) { .study-footer { display:none; } }
+    </style>
+  </body>
+</html>

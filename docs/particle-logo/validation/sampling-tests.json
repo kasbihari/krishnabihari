@@ -1,0 +1,23 @@
+{
+  "checks": [
+    "determinism",
+    "source bounds",
+    "particle count",
+    "unique pixels",
+    "white-only targets",
+    "exact uniform pixel mapping",
+    "empty input",
+    "invalid dimensions",
+    "invalid count",
+    "single-pixel boundary"
+  ],
+  "passed": 10,
+  "points": 12625,
+  "foreground": 79596,
+  "bounds": [
+    179,
+    184,
+    614,
+    604
+  ]
+}

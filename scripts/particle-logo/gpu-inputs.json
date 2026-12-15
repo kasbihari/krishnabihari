@@ -1,0 +1,7 @@
+[
+  {"t":0,"js":"document.querySelector('[data-particle-replay]').click()"},
+  {"t":9,"js":"document.querySelector('[data-particle-stage]').dispatchEvent(new PointerEvent('pointermove',{clientX:innerWidth*.40,clientY:innerHeight*.43,pointerType:'mouse',bubbles:true}))"},
+  {"t":11,"js":"document.querySelector('[data-particle-stage]').dispatchEvent(new PointerEvent('pointermove',{clientX:innerWidth*.58,clientY:innerHeight*.59,pointerType:'mouse',bubbles:true}))"},
+  {"t":13,"js":"document.querySelector('[data-particle-stage]').dispatchEvent(new PointerEvent('pointerleave',{pointerType:'mouse'}))"},
+  {"t":16,"js":"document.querySelector('[data-particle-replay]').click()"}
+]

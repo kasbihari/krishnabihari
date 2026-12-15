@@ -1,0 +1,25 @@
+{
+  "checks": [
+    {
+      "name": "context-loss-fallback",
+      "pass": true,
+      "detail": "Original source image visible after a real WebGL context loss."
+    },
+    {
+      "name": "context-restoration",
+      "pass": true,
+      "detail": "Particles restored; fallback and error message removed."
+    },
+    {
+      "name": "no-javascript-fallback",
+      "pass": true,
+      "detail": "noscript shows the source logo; no generated replacement."
+    },
+    {
+      "name": "no-javascript-controls-hidden",
+      "pass": true,
+      "detail": "Inoperative controls hidden."
+    }
+  ],
+  "passed": 4
+}
