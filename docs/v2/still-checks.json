@@ -1,0 +1,89 @@
+{
+  "checks": [
+    {
+      "name": "Fresh reduced-motion keyboard targets match dots",
+      "pass": true,
+      "detail": "3.0517578125e-05"
+    },
+    {
+      "name": "Reduced-motion keyboard opens popup",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Reduced-motion focus restoration",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "One-time redraw does not start animation",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Restored still targets match dots",
+      "pass": true,
+      "detail": "3.0517578125e-05"
+    },
+    {
+      "name": "Remounted still targets match dots",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Animation resumes on preference change",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390px ai-callbot popup stays inside viewport",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390px blackout popup stays inside viewport",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390px chat input reachable",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "768px ai-callbot popup stays inside viewport",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "768px blackout popup stays inside viewport",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "768px chat input reachable",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "1440px ai-callbot popup stays inside viewport",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "1440px blackout popup stays inside viewport",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "1440px chat input reachable",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "No page errors",
+      "pass": true,
+      "detail": "[]"
+    }
+  ]
+}

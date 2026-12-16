@@ -1,0 +1,10 @@
+[
+  {"t":0,"js":"document.querySelector('.v2-mark').click();document.querySelector('button[title=Dark]').click();document.querySelector('.v2-mark').click()"},
+  {"t":3,"js":"let p=window.__MIND__.getState().positions[0][1];document.querySelector('.mind-particles').dispatchEvent(new PointerEvent('pointermove',{bubbles:true,clientX:p.x,clientY:p.y,pointerType:'mouse'}))"},
+  {"t":5,"js":"let p=window.__MIND__.getState().positions[0][1];document.querySelector('.mind-particles').dispatchEvent(new MouseEvent('click',{bubbles:true,clientX:p.x,clientY:p.y}))"},
+  {"t":7,"js":"document.querySelector('.mind-close').click();document.querySelector('[data-explore-trigger]').click()"},
+  {"t":9,"js":"document.querySelector('[data-item=blackout]').click()"},
+  {"t":11,"js":"document.querySelector('.mind-chat-trigger').click()"},
+  {"t":13,"js":"document.querySelector('[data-question-item]').click()"},
+  {"t":15,"js":"document.querySelector('.mind-close').click()"}
+]

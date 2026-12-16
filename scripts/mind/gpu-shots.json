@@ -1,0 +1,7 @@
+{"shots":[
+ {"name":"home-dark","js":"window.__MIND__.store.home();document.querySelector('.mind-particles').dispatchEvent(new PointerEvent('pointerleave'));window.__PARTICLE_LOGO__.seek(8)","settle_ms":600},
+ {"name":"hover","js":"let p=window.__MIND__.getState().positions[0][1];document.querySelector('.mind-particles').dispatchEvent(new PointerEvent('pointermove',{bubbles:true,clientX:p.x,clientY:p.y,pointerType:'mouse'}))","settle_ms":800},
+ {"name":"popup","js":"let p=window.__MIND__.getState().positions[0][1];document.querySelector('.mind-particles').dispatchEvent(new MouseEvent('click',{bubbles:true,clientX:p.x,clientY:p.y}))","settle_ms":350},
+ {"name":"chat","js":"document.querySelector('.mind-chat-trigger').click()","settle_ms":350},
+ {"name":"home-light","js":"window.__MIND__.store.home();document.querySelector('.v2-mark').click();document.querySelector('button[title=Light]').click();document.querySelector('.v2-mark').click()","settle_ms":800}
+]}

@@ -43,7 +43,7 @@
     {
       "name": "Repulsion active and GPU/CPU parity",
       "pass": true,
-      "detail": "6.103515625e-05"
+      "detail": "6.823937919616058e-05"
     },
     {
       "name": "Real pointer hover",
@@ -217,7 +217,7 @@
     },
     {
       "name": "Outside blank canvas closes overlay",
-      "pass": false,
+      "pass": true,
       "detail": ""
     },
     {

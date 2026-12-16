@@ -27,7 +27,7 @@ export default function MindCanvas({store,lang,scene}:{store:MindStore;lang:Lang
   function leave(){pointer.x=pointer.y=-10000;pointer.dirty=false;store.hover(null);}
   function click(e:MouseEvent){if((e.target as HTMLElement).closest('button'))return;move(e as unknown as PointerEvent);hover();const id=store.getSnapshot().hoveredItem;if(id)store.select(id);else if(store.getSnapshot().overlay!=='none')store.close();}
   root.addEventListener('pointermove',move,{passive:true});root.addEventListener('pointerleave',leave);root.addEventListener('click',click);
-  function ready(){if(dead||!controller)return;mapping=computeAnchorMapping(MIND_ITEMS,controller.getPositions(),controller.getState().sourceBounds as number[]);scene.mapping=mapping;ids=[...mapping.anchorToParticle.keys()].sort((a,b)=>a-b);const targetPositions=controller.getPositions();setMapped([...ids].sort((a,b)=>{const i=mapping!.anchorToParticle.get(a)!*3,j=mapping!.anchorToParticle.get(b)!*3;return targetPositions[j+1]-targetPositions[i+1]||targetPositions[i]-targetPositions[j];}));controller.setAnchors(mapping.particleToAnchor);setError(false);root.classList.add('is-ready');updateTheme();sync();document.getElementById('kb-preloader')?.setAttribute('data-done','true');}
+  function ready(){if(dead||!controller)return;mapping=computeAnchorMapping(MIND_ITEMS,controller.getPositions(),controller.getState().sourceBounds as number[]);scene.mapping=mapping;ids=[...mapping.anchorToParticle.keys()].sort((a,b)=>a-b);const targetPositions=controller.getPositions();lastDOM.clear();setMapped([...ids].sort((a,b)=>{const i=mapping!.anchorToParticle.get(a)!*3,j=mapping!.anchorToParticle.get(b)!*3;return targetPositions[j+1]-targetPositions[i+1]||targetPositions[i]-targetPositions[j];}));controller.setAnchors(mapping.particleToAnchor);setError(false);root.classList.add('is-ready');updateTheme();sync();document.getElementById('kb-preloader')?.setAttribute('data-done','true');}
   createParticleLogo(target,{source:'/images/particle-logo/source.png',responsiveViewport:true,monochrome:true,formationDuration:2.8,
    onController(value){if(dead)return;controller=value;scene.controller=value;},onReady:ready,
    onError(){if(dead)return;setError(true);setMapped([]);root.classList.remove('is-ready');if(root.contains(document.activeElement))document.querySelector<HTMLButtonElement>('[data-explore-trigger]')?.focus();},
@@ -51,6 +51,12 @@ export default function MindCanvas({store,lang,scene}:{store:MindStore;lang:Lang
   }).then(fn=>{if(dead)fn();else destroy=fn;}).catch(()=>{if(!dead){setError(true);document.getElementById('kb-preloader')?.setAttribute('data-done','true');}});
   return ()=>{dead=true;unsub();untheme();root.removeEventListener('pointermove',move);root.removeEventListener('pointerleave',leave);root.removeEventListener('click',click);destroy?.();lines.dispose();scene.positions.clear();scene.controller=undefined;};
  },[store,scene]);
+ // React mounts the accessible targets after onReady. A still scene has no
+ // next animation frame, so project once after mount (also after restoration).
+ useEffect(()=>{
+  if(!mapped.length||!scene.controller)return;
+  scene.controller.seek(Number(scene.controller.getState().elapsed));
+ },[mapped,scene]);
  function key(e:React.KeyboardEvent<HTMLButtonElement>,id:number) {
   const direction:Record<string,[number,number]>={ArrowRight:[1,0],ArrowLeft:[-1,0],ArrowDown:[0,1],ArrowUp:[0,-1]};const d=direction[e.key];if(!d)return;e.preventDefault();
   const here=scene.positions.get(id);if(!here)return;let best=Infinity,next:number|undefined;

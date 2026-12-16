@@ -1,0 +1,270 @@
+{
+ "page": "index.html",
+ "query": "quality=high&inspect=1",
+ "size": [
+  1440,
+  900
+ ],
+ "seconds": 17.0,
+ "custom_inputs": true,
+ "failed_requests": [],
+ "shots": [
+  {
+   "name": "home-dark",
+   "info": null
+  },
+  {
+   "name": "hover",
+   "info": true
+  },
+  {
+   "name": "popup",
+   "info": true
+  },
+  {
+   "name": "chat",
+   "info": null
+  },
+  {
+   "name": "home-light",
+   "info": null
+  }
+ ],
+ "checks": {
+  "loaded": {
+   "level": "PASS",
+   "ok": true,
+   "why": ""
+  },
+  "gpu": {
+   "level": "PASS",
+   "ok": true,
+   "why": "ANGLE (NVIDIA, Vulkan 1.4.312 (NVIDIA NVIDIA A10G (0x00002237)), NVIDIA)"
+  },
+  "no_errors": {
+   "level": "PASS",
+   "ok": true,
+   "why": ""
+  },
+  "smooth": {
+   "level": "PASS",
+   "ok": true,
+   "why": "median 59.9 fps, 0.1% of 849 frames over 25 ms, 0 over 100 ms, worst 50 ms"
+  },
+  "headroom": {
+   "level": "PASS",
+   "ok": true,
+   "why": "median 0.9 ms a frame with the 60 Hz cap off (p95 2.5 ms), 18.5 times the 60 fps budget: room for heavier rendering, such as shadows, resolution, density or post-processing"
+  },
+  "exposure": {
+   "level": "PASS",
+   "ok": true,
+   "why": ""
+  },
+  "not_frozen": {
+   "level": "PASS",
+   "ok": true,
+   "why": "up to 11.3% of the picture changed between stills"
+  },
+  "shots": {
+   "level": "PASS",
+   "ok": true,
+   "why": ""
+  },
+  "phone_frame": {
+   "level": "PASS",
+   "ok": true,
+   "why": "phone/play.jpg reads (mean 0.893, spread 0.089) as a phone sees it"
+  },
+  "phone_errors": {
+   "level": "PASS",
+   "ok": true,
+   "why": ""
+  }
+ },
+ "load_s": 4.0,
+ "renderer": "ANGLE (NVIDIA, Vulkan 1.4.312 (NVIDIA NVIDIA A10G (0x00002237)), NVIDIA)",
+ "from_game_canvas": false,
+ "canvas": [
+  1440,
+  594
+ ],
+ "hook": null,
+ "started_by": "Enter",
+ "drawn": {
+  "frames": 897,
+  "seconds": 14.97
+ },
+ "state_trace": [
+  {
+   "t": 0.0,
+   "state": "null"
+  },
+  {
+   "t": 1.0,
+   "state": "null"
+  },
+  {
+   "t": 2.0,
+   "state": "null"
+  },
+  {
+   "t": 3.0,
+   "state": "null"
+  },
+  {
+   "t": 4.0,
+   "state": "null"
+  },
+  {
+   "t": 5.0,
+   "state": "null"
+  },
+  {
+   "t": 6.0,
+   "state": "null"
+  },
+  {
+   "t": 7.0,
+   "state": "null"
+  },
+  {
+   "t": 8.0,
+   "state": "null"
+  },
+  {
+   "t": 9.0,
+   "state": "null"
+  },
+  {
+   "t": 10.0,
+   "state": "null"
+  },
+  {
+   "t": 11.0,
+   "state": "null"
+  },
+  {
+   "t": 12.0,
+   "state": "null"
+  },
+  {
+   "t": 13.0,
+   "state": "null"
+  },
+  {
+   "t": 14.0,
+   "state": "null"
+  },
+  {
+   "t": 15.0,
+   "state": "null"
+  },
+  {
+   "t": 16.0,
+   "state": "null"
+  }
+ ],
+ "clip": {
+  "frames": 358,
+  "seconds": 5.95,
+  "delivered_fps": 60.0
+ },
+ "game_errors": [],
+ "phone": {
+  "size": [
+   390,
+   844
+  ],
+  "cpu_slowdown": 4,
+  "failed_requests": [],
+  "stills_light": [
+   {
+    "file": "boot.jpg",
+    "mean": 0.895,
+    "spread": 0.089
+   },
+   {
+    "file": "play.jpg",
+    "mean": 0.893,
+    "spread": 0.089
+   }
+  ],
+  "load_s": 3.3,
+  "renderer": "ANGLE (NVIDIA, Vulkan 1.4.312 (NVIDIA NVIDIA A10G (0x00002237)), NVIDIA)",
+  "from_game_canvas": false,
+  "canvas": [
+   390,
+   447
+  ],
+  "started_by": "Enter",
+  "game_errors": [],
+  "skipped_media": [],
+  "aborted_requests": [],
+  "console_errors": [],
+  "console_warnings": []
+ },
+ "headroom": {
+  "frames": 3435,
+  "median_ms": 0.9,
+  "p95_ms": 2.5
+ },
+ "console_errors": [],
+ "skipped_media": [],
+ "aborted_requests": [],
+ "console_warnings": [],
+ "frames": {
+  "count": 849,
+  "median_fps": 59.9,
+  "fps": 59.9,
+  "p95_ms": 16.8,
+  "late_share": 0.0012,
+  "over_100ms": 0,
+  "max_ms": 49.9,
+  "slowest": []
+ },
+ "stills_light": [
+  {
+   "file": "t001.9.jpg",
+   "mean": 0.08,
+   "spread": 0.064
+  },
+  {
+   "file": "t003.8.jpg",
+   "mean": 0.08,
+   "spread": 0.065
+  },
+  {
+   "file": "t005.7.jpg",
+   "mean": 0.09,
+   "spread": 0.083
+  },
+  {
+   "file": "t007.6.jpg",
+   "mean": 0.09,
+   "spread": 0.076
+  },
+  {
+   "file": "t009.4.jpg",
+   "mean": 0.088,
+   "spread": 0.081
+  },
+  {
+   "file": "t011.3.jpg",
+   "mean": 0.088,
+   "spread": 0.077
+  },
+  {
+   "file": "t013.2.jpg",
+   "mean": 0.083,
+   "spread": 0.067
+  },
+  {
+   "file": "t015.1.jpg",
+   "mean": 0.08,
+   "spread": 0.064
+  }
+ ],
+ "ok": true,
+ "total_s": 70.0
+}
