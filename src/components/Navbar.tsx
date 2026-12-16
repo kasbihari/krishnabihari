@@ -23,8 +23,7 @@ import LangSwitcher from './LangSwitcher';
 /** Section order follows the page: story, trajectory, work, invitation. */
 const LINKS = [
   { key: 'story', href: '#about' },
-  { key: 'journey', href: '#journey' },
-  { key: 'work', href: '#projects' },
+  { key: 'work', href: '#work' },
   { key: 'contact', href: '#contact' },
 ] as const;
 
@@ -40,7 +39,10 @@ export default function Navbar({ lang: initialLang = 'en' }: { lang?: Lang }) {
     if (!open) return;
 
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') close();
+      if (event.key === 'Escape') {
+        close();
+        shellRef.current?.querySelector<HTMLButtonElement>('.kb-nav__mark')?.focus();
+      }
     };
 
     document.addEventListener('keydown', onKeyDown);

@@ -1,0 +1,9 @@
+[
+  {"t":0,"js":"document.documentElement.dataset.theme='dark';document.documentElement.style.scrollBehavior='auto'"},
+  {"t":3,"js":"document.querySelector('.kb-nav__mark').click()"},
+  {"t":4,"js":"document.querySelector('.kb-nav__mark').click();document.querySelector('#work').scrollIntoView()"},
+  {"t":6,"js":"document.querySelector('.work-details summary').click()"},
+  {"t":8,"js":"document.querySelector('#signature').scrollIntoView()"},
+  {"t":10,"js":"let s=document.querySelector('[data-shared-stage]');let r=s.getBoundingClientRect();s.dispatchEvent(new PointerEvent('pointermove',{clientX:r.x+r.width*.6,clientY:r.y+r.height*.5,pointerType:'mouse'}))"},
+  {"t":12,"js":"document.querySelector('[data-shared-stage]').dispatchEvent(new PointerEvent('pointerleave'))"}
+]

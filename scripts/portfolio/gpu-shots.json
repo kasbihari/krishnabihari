@@ -1,0 +1,6 @@
+{"shots":[
+  {"name":"footer-dark","js":"document.querySelector('#signature').scrollIntoView();window.__PARTICLE_LOGO__.seek(8);window.__PARTICLE_LOGO__.freeze(false);document.querySelector('[data-shared-stage]').dispatchEvent(new PointerEvent('pointerleave'));window.__PARTICLE_LOGO__.getState()","settle_ms":1200},
+  {"name":"hero-dark","js":"window.scrollTo(0,0)","settle_ms":800},
+  {"name":"work-dark","js":"document.querySelector('#work').scrollIntoView()","settle_ms":800},
+  {"name":"footer-light","js":"document.documentElement.dataset.theme='light';document.querySelector('#signature').scrollIntoView()","settle_ms":800}
+]}

@@ -12,6 +12,7 @@ export interface Props {
   title?: string;
   description?: string;
   lang?: Lang;
+  portfolio?: boolean;
 }
 
 // Pages are prerendered, so the server always renders the default language.
@@ -76,9 +77,9 @@ const canonicalURL = new URL(
   </head>
 
   <body>
-    <Preloader />
+    {Astro.props.portfolio && <Preloader />}
 
-    <GlobalBackground />
+    <GlobalBackground atmospheric={Astro.props.portfolio} />
 
     <a href="#home" class="skip-link">Skip to content</a>
 

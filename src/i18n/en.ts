@@ -7,7 +7,7 @@ export const en = {
       'Full-stack engineer building complete products with engineering depth. Specialising in AI integration, React, Node.js, and scalable architecture.',
   },
   nav: {
-    story: 'Story',
+    story: 'About',
     journey: 'Journey',
     work: 'Work',
     contact: 'Contact',

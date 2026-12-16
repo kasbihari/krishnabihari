@@ -2,13 +2,14 @@ import * as THREE from 'three';
 import { sampleLogo, randomGenerator } from './sample';
 import { vertexShader, fragmentShader } from './shaders';
 
-export interface ParticleLogoOptions { source: string; onReady?: () => void; onError?: (error: Error) => void; }
+export interface ParticleLogoOptions { source: string; onReady?: () => void; onError?: (error: Error) => void; formationDuration?: number; responsiveViewport?: boolean; onController?: (controller: ParticleReview) => void; }
 export interface ParticleReview {
   getState: () => Record<string, unknown>;
   replay: () => void;
   seek: (seconds: number) => void;
   freeze: (value: boolean) => void;
   destroy: () => void;
+  setActive: (active: boolean) => void;
 }
 declare global { interface Window { __PARTICLE_LOGO__?: ParticleReview; } }
 
@@ -36,7 +37,7 @@ export async function createParticleLogo(host: HTMLElement, options: ParticleLog
   const camera = new THREE.OrthographicCamera(-4, 4, 3, -3, 0.1, 30);
   camera.position.z = 10;
   let disposed = false, raf = 0, elapsed = motion.matches ? 8 : 0, last = 0, frame = 0;
-  let frozen = false, inView = true, lost = false, userPaused = false;
+  let frozen = false, inView = true, lost = false, userPaused = false, active = true;
   let width = 1, height = 1, worldWidth = 8, worldHeight = 6, forceTarget = 0;
   const pointerTarget = new THREE.Vector2(20, 20), parallaxTarget = new THREE.Vector2();
   const image = new Image();
@@ -49,7 +50,7 @@ export async function createParticleLogo(host: HTMLElement, options: ParticleLog
   sourceCanvas.width = image.naturalWidth; sourceCanvas.height = image.naturalHeight;
   const sourceContext = sourceCanvas.getContext('2d', { willReadFrequently: true });
   if (!sourceContext) { renderer.dispose(); throw new Error('Cannot sample the source image.'); }
-  const requested = low ? 4800 : coarse.matches || host.clientWidth < 600 ? 6500 : 12000;
+  const requested = low ? 4800 : coarse.matches || (options.responsiveViewport ? innerWidth : host.clientWidth) < 600 ? 6500 : 12000;
   let sampled: ReturnType<typeof sampleLogo>;
   try {
     sourceContext.drawImage(image, 0, 0);
@@ -112,7 +113,7 @@ export async function createParticleLogo(host: HTMLElement, options: ParticleLog
     uniforms.uSize.value = Math.max(1.7, Math.min(2.8, height / worldHeight * 0.022));
     render();
   }
-  function canAnimate(): boolean { return !disposed && !document.hidden && inView && !motion.matches && !frozen && !lost && !userPaused; }
+  function canAnimate(): boolean { return !disposed && active && !document.hidden && inView && !motion.matches && !frozen && !lost && !userPaused; }
   function tick(now: number): void {
     raf = 0;
     // Some browser emulators update matches before dispatching the change event.
@@ -120,7 +121,7 @@ export async function createParticleLogo(host: HTMLElement, options: ParticleLog
     if (motion.matches && uniforms.uMotion.value !== 0) reducedMotion();
     if (!canAnimate()) { last = 0; return; }
     const dt = last ? Math.min((now - last) / 1000, 0.05) : 0;
-    last = now; elapsed += dt;
+    last = now; elapsed += dt * (elapsed < 7.2 && options.formationDuration ? 7.2 / options.formationDuration : 1);
     uniforms.uForce.value = THREE.MathUtils.damp(uniforms.uForce.value, forceTarget, 7.5, dt);
     uniforms.uPointer.value.lerp(pointerTarget, 1 - Math.exp(-12 * dt));
     camera.position.x = THREE.MathUtils.damp(camera.position.x, parallaxTarget.x, 3, dt);
@@ -189,17 +190,18 @@ export async function createParticleLogo(host: HTMLElement, options: ParticleLog
   }
   const review: ParticleReview = {
     getState: () => ({ quality, renderer: rendererName, count, requested, elapsed, phase, reducedMotion: motion.matches,
-      paused: userPaused || document.hidden || !inView, frozen, disposed, progress: uniforms.uProgress.value,
+      paused: userPaused || document.hidden || !inView || !active, frozen, disposed, progress: uniforms.uProgress.value,
       force: uniforms.uForce.value, pointer: uniforms.uPointer.value.toArray(), camera: camera.position.toArray(),
       width, height, worldWidth, worldHeight, dpr: renderer.getPixelRatio(), frame,
       sourceBounds: sampled.bounds, foreground: sampled.foreground, errors,
       render: { ...renderer.info.render }, memory: { ...renderer.info.memory },
     }), replay,
     seek: (seconds) => { elapsed = Math.max(0, seconds); render(); },
+    setActive: (value) => { active = value; if (!value) { cancelAnimationFrame(raf); raf = 0; last = 0; resetPointer(); } else schedule(); },
     freeze: (value) => { frozen = value; if (value) { cancelAnimationFrame(raf); raf = 0; } else schedule(); }, destroy,
   };
   // Deliberately opt-in: no global hook on normal component instances.
   if (params.get('inspect') === '1') window.__PARTICLE_LOGO__ = review;
-  resize(); reducedMotion(); options.onReady?.(); schedule();
+  resize(); reducedMotion(); options.onController?.(review); options.onReady?.(); schedule();
   return destroy;
 }

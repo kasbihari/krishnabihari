@@ -15,9 +15,9 @@
 :root {
   /* ── Typography ── */
   --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
-  --font-body: 'Mukta', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --font-body: var(--font-display);
   --font-name: 'AmsterdamFour', 'Playfair Display', Georgia, serif;
-  --font-mono: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+  --font-mono: var(--font-display);
 
   --fs-hero: clamp(2.9rem, 7.2vw, 6.6rem);
   --fs-display: clamp(2.1rem, 4.4vw, 3.9rem);
@@ -295,6 +295,14 @@
 /* ──────────────────────────────────────────────────────────────
    5 · FONTS
    ────────────────────────────────────────────────────────────── */
+
+@font-face {
+  font-family: 'Playfair Display';
+  src: url('/fonts/particle-logo/playfair-latin.woff2') format('woff2');
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
 
 @font-face {
   font-family: 'AmsterdamFour';

@@ -1,0 +1,241 @@
+{
+  "checks": [
+    {
+      "name": "loader exits without scroll lock",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "one shared canvas",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "menu opens",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "escape returns keyboard focus",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "menu closes",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "outside click closes",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "light theme",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Dutch language and hero update",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Spanish language and hero update",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "system theme follows OS",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "system theme live update",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "menu anchor navigation",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "section home",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "section introduction",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "section about",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "section expertise",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "section work",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "section journey",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "section contact",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "section signature",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "project details opens",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "four approved projects",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "confidential names excluded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "empty form rejected",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "form error shown without sending email",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "same canvas at footer",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "footer pointer response",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "pause stops loop",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "resume restarts loop",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "offscreen renderer paused",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop no horizontal overflow",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop name bounds",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop fonts loaded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "tablet no horizontal overflow",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "tablet name bounds",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "tablet fonts loaded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "phone no horizontal overflow",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "phone name bounds",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "phone fonts loaded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "narrow no horizontal overflow",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "narrow name bounds",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "narrow fonts loaded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "reduced motion formed and frozen",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "no unexpected browser errors",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "touch repulsion",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "back to top link",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "WebGL unavailable keeps original logo",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "passed": 47,
+  "total": 47
+}

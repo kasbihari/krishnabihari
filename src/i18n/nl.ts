@@ -9,7 +9,7 @@ export const nl: TranslationDict = {
       'Full-stack engineer die complete producten bouwt met technische diepgang. Gespecialiseerd in AI-integratie, React, Node.js en schaalbare architectuur.',
   },
   nav: {
-    story: 'Verhaal',
+    story: 'Over mij',
     journey: 'Traject',
     work: 'Werk',
     contact: 'Contact',

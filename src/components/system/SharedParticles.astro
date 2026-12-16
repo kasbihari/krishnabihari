@@ -1,0 +1,74 @@
+---
+// One canvas remains mounted for the page lifetime. Slots are only measured;
+// nothing is inserted into React-owned DOM. Sampling and shaders are unchanged.
+---
+<div id="shared-particles" class="shared-particles" aria-hidden="true">
+  <div class="shared-particles__stage" data-shared-stage></div>
+  <img class="shared-particles__fallback" src="/images/particle-logo/source.png" alt="" width="800" height="800" />
+</div>
+<script>
+  import { createParticleLogo, type ParticleReview } from '../../lib/particle-logo/engine';
+  const host = document.getElementById('shared-particles')!;
+  const stage = host.querySelector<HTMLElement>('[data-shared-stage]')!;
+  const loader = document.getElementById('kb-preloader');
+  const progress = document.getElementById('loader-progress') as HTMLProgressElement | null;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const abort = new AbortController();
+  let controller: ParticleReview | undefined;
+  let cleanup: (() => void) | undefined;
+  let loading = !!loader && loader.dataset.done !== 'true' && !reduce.matches;
+  let stopped = false;
+  let fontsReady = false, logoReady = false;
+  const started = performance.now();
+  function readiness() { if (progress) progress.value = Number(fontsReady) + Number(logoReady); }
+  function place() {
+    if (stopped) return;
+    let target = loading ? document.querySelector<HTMLElement>('[data-particle-slot="loader"]') : null;
+    if (!target) {
+      const slots = Array.from(document.querySelectorAll<HTMLElement>('[data-particle-slot]:not([data-particle-slot="loader"])'));
+      target = slots.find(slot => { const r = slot.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; }) ?? null;
+    }
+    if (!target) { host.style.visibility = 'hidden'; controller?.setActive(false); host.dataset.active = 'none'; return; }
+    const r = target.getBoundingClientRect();
+    host.dataset.active = target.dataset.particleSlot;
+    Object.assign(host.style, { visibility:'visible', top:`${r.top}px`, left:`${r.left}px`, width:`${r.width}px`, height:`${r.height}px` });
+    controller?.setActive(true);
+  }
+  function finish() {
+    if (!loading) return;
+    loading = false;
+    if (loader) loader.dataset.done = 'true';
+    // Finish the original formation, then retain its geometry and interaction
+    // state as the single canvas follows the hero and later the footer.
+    controller?.seek(8);
+    place();
+  }
+  place();
+  const hardTimeout = window.setTimeout(finish, 2200);
+  window.addEventListener('portfolio:loader-timeout', finish, { signal:abort.signal });
+  window.addEventListener('scroll', () => { if (loading && scrollY > 20) finish(); else place(); }, { passive:true, signal:abort.signal });
+  window.addEventListener('resize', place, { passive:true, signal:abort.signal });
+  window.addEventListener('portfolio:particle-pause', ((event: CustomEvent<boolean>) => controller?.freeze(event.detail)) as EventListener, { signal:abort.signal });
+  const resize = new ResizeObserver(place);
+  resize.observe(document.getElementById('main')!);
+  const mutation = new MutationObserver(place);
+  mutation.observe(document.getElementById('main')!, { childList:true, subtree:true, attributes:true, attributeFilter:['open'] });
+  const fontPromise = document.fonts.ready.then(() => { fontsReady = true; readiness(); place(); });
+  const logoPromise = createParticleLogo(stage, {
+    source:'/images/particle-logo/source.png', formationDuration:1.35, responsiveViewport:true,
+    onController: value => { controller = value; if (!loading) value.seek(8); place(); },
+    onReady: () => { logoReady = true; readiness(); host.classList.add('is-ready'); },
+    onError: () => { host.classList.remove('is-ready'); },
+  }).then(dispose => { if (stopped) dispose(); else cleanup = dispose; }).catch(() => { host.classList.remove('is-ready'); });
+  Promise.all([fontPromise, logoPromise]).then(() => {
+    window.setTimeout(finish, Math.max(0, 1650 - (performance.now() - started)));
+  });
+  // Browser back/forward cache retains the canvas; normal page removal releases it.
+  window.addEventListener('pagehide', event => {
+    if (event.persisted) return;
+    stopped = true; clearTimeout(hardTimeout); abort.abort(); resize.disconnect(); mutation.disconnect(); cleanup?.();
+  });
+  if (import.meta.hot) import.meta.hot.dispose(() => {
+    stopped = true; clearTimeout(hardTimeout); abort.abort(); resize.disconnect(); mutation.disconnect(); cleanup?.();
+  });
+</script>

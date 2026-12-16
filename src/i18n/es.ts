@@ -9,7 +9,7 @@ export const es: TranslationDict = {
       'Ingeniero full-stack que construye productos completos con profundidad técnica. Especializado en integración de IA, React, Node.js y arquitectura escalable.',
   },
   nav: {
-    story: 'Historia',
+    story: 'Sobre mí',
     journey: 'Recorrido',
     work: 'Trabajo',
     contact: 'Contacto',
