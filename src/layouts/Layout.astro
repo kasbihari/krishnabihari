@@ -13,6 +13,7 @@ export interface Props {
   description?: string;
   lang?: Lang;
   portfolio?: boolean;
+  mind?: boolean;
 }
 
 // Pages are prerendered, so the server always renders the default language.
@@ -83,13 +84,13 @@ const canonicalURL = new URL(
 
     <a href="#home" class="skip-link">Skip to content</a>
 
-    <Navbar lang={lang} client:idle />
+    {!Astro.props.mind && <Navbar lang={lang} client:idle />}
 
     <main id="main">
       <slot />
     </main>
 
-    <RevealScript />
+    {!Astro.props.mind && <RevealScript />}
 
     <style>
       .skip-link {

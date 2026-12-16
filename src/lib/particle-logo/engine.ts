@@ -1,10 +1,19 @@
 import * as THREE from 'three';
 import { sampleLogo, randomGenerator } from './sample';
 import { vertexShader, fragmentShader } from './shaders';
+import { equationBuffer, evaluatePosition } from './position-equations';
+import { createProjectionDebug } from './projection-debug';
 
-export interface ParticleLogoOptions { source: string; onReady?: () => void; onError?: (error: Error) => void; formationDuration?: number; responsiveViewport?: boolean; onController?: (controller: ParticleReview) => void; }
+export interface AnchorFrame { positions: Float32Array; ids: readonly number[]; elapsed: number; dt: number; motion: boolean; width: number; height: number; gpuPositions: Float32Array; parityError: number; }
+export interface ParticleLogoOptions { monochrome?: boolean; onTick?: (frame: AnchorFrame) => void; source: string; onReady?: () => void; onError?: (error: Error) => void; formationDuration?: number; responsiveViewport?: boolean; onController?: (controller: ParticleReview) => void; }
 export interface ParticleReview {
   getState: () => Record<string, unknown>;
+  getPositions: () => Float32Array;
+  getAnchorIds: () => number[];
+  setAnchors: (mapping: Map<number, number>) => void;
+  setActiveAnchor: (id: number) => void;
+  setHoverAnchor: (id: number) => void;
+  setInk: (color: string) => void;
   replay: () => void;
   seek: (seconds: number) => void;
   freeze: (value: boolean) => void;
@@ -75,7 +84,11 @@ export async function createParticleLogo(host: HTMLElement, options: ParticleLog
   geometry.setAttribute('position', new THREE.BufferAttribute(sampled.positions, 3));
   geometry.setAttribute('aCloud', new THREE.BufferAttribute(cloud, 3));
   geometry.setAttribute('aSeed', new THREE.BufferAttribute(seeds, 4));
+  const anchorBuffer = new THREE.BufferAttribute(new Float32Array(count), 1);
+  geometry.setAttribute('aAnchorIndex', anchorBuffer);
   const uniforms = {
+    uActiveAnchor: { value: -1 }, uHoverAnchor: { value: -1 },
+    uMonochrome: { value: options.monochrome ? 1 : 0 }, uInk: { value: new THREE.Color('#f3ece6') },
     uTime: { value: elapsed }, uProgress: { value: motion.matches ? 1 : 0 },
     uDpr: { value: 1 }, uSize: { value: 2.1 }, uMotion: { value: motion.matches ? 0 : 1 },
     uPointer: { value: new THREE.Vector2(20, 20) }, uForce: { value: 0 },
@@ -92,6 +105,35 @@ export async function createParticleLogo(host: HTMLElement, options: ParticleLog
   const status = host.parentElement?.querySelector<HTMLElement>('[data-particle-status]');
   const errors: string[] = [];
   let phase = '';
+  let anchorIds: number[] = [], anchorParticles: number[] = [], screen = new Float32Array(0), gpuScreen = new Float32Array(0);
+  const values=equationBuffer(), animated=new Float64Array(4), projected=new THREE.Vector3();
+  const projectionArray=new Float32Array(16), modelViewArray=new Float32Array(16);
+  let parity: ReturnType<typeof createProjectionDebug> | undefined, parityError=0, maxParityError=0, frameDt=0;
+  const frameData: AnchorFrame = {positions:screen,ids:anchorIds,elapsed:0,dt:0,motion:true,width:1,height:1,gpuPositions:gpuScreen,parityError:0};
+  function projectAnchors() {
+    points.updateMatrixWorld(); camera.updateMatrixWorld(); points.modelViewMatrix.multiplyMatrices(camera.matrixWorldInverse,points.matrixWorld);
+    for(let j=0;j<anchorParticles.length;j++) {
+      const i=anchorParticles[j];
+      values[0]=sampled.positions[i*3]; values[1]=sampled.positions[i*3+1]; values[2]=sampled.positions[i*3+2];
+      values[3]=cloud[i*3];values[4]=cloud[i*3+1];values[5]=cloud[i*3+2];
+      values[6]=seeds[i*4];values[7]=seeds[i*4+1];values[8]=seeds[i*4+2];
+      values[9]=uniforms.uTime.value;values[10]=uniforms.uProgress.value;values[11]=uniforms.uMotion.value;
+      values[12]=uniforms.uPointer.value.x;values[13]=uniforms.uPointer.value.y;values[14]=uniforms.uForce.value;
+      evaluatePosition(values,animated);
+      projected.set(animated[0],animated[1],animated[2]).applyMatrix4(points.modelViewMatrix).applyMatrix4(camera.projectionMatrix);
+      screen[j*2]=(projected.x+1)*width/2;screen[j*2+1]=(1-projected.y)*height/2;
+    }
+    if(params.get('anchorDebug')==='1' && anchorParticles.length && !lost) {
+      renderer.resetState();
+      parity ??= createProjectionDebug(context!,sampled.positions,cloud,seeds);
+      const result=parity.measure(anchorParticles,uniforms,camera.projectionMatrix.toArray(projectionArray),points.modelViewMatrix.toArray(modelViewArray));
+      parityError=0;
+      for(let j=0;j<anchorParticles.length;j++) {gpuScreen[j*2]=(result[j*4]/result[j*4+3]+1)*width/2;gpuScreen[j*2+1]=(1-result[j*4+1]/result[j*4+3])*height/2;parityError=Math.max(parityError,Math.hypot(gpuScreen[j*2]-screen[j*2],gpuScreen[j*2+1]-screen[j*2+1]));}
+      maxParityError=Math.max(maxParityError,parityError); renderer.resetState();
+    }
+    Object.assign(frameData,{positions:screen,ids:anchorIds,elapsed,dt:frameDt,motion:uniforms.uMotion.value>0,width,height,gpuPositions:gpuScreen,parityError});
+    options.onTick?.(frameData);
+  }
   function updateStatus(): void {
     const next = motion.matches ? 'Stillness' : elapsed < 1.1 ? 'A field of possibility' : elapsed < 7.2 ? 'Finding form' : 'Every point, in place';
     if (next !== phase) { phase = next; if (status) status.textContent = phase; }
@@ -99,7 +141,7 @@ export async function createParticleLogo(host: HTMLElement, options: ParticleLog
   function render(): void {
     uniforms.uTime.value = elapsed;
     uniforms.uProgress.value = motion.matches ? 1 : THREE.MathUtils.clamp((elapsed - 1.1) / 6.1, 0, 1);
-    updateStatus(); renderer.render(scene, camera); frame++;
+    updateStatus(); renderer.render(scene, camera); frame++; projectAnchors();
   }
   function resize(): void {
     const rect = host.getBoundingClientRect();
@@ -127,7 +169,7 @@ export async function createParticleLogo(host: HTMLElement, options: ParticleLog
     camera.position.x = THREE.MathUtils.damp(camera.position.x, parallaxTarget.x, 3, dt);
     camera.position.y = THREE.MathUtils.damp(camera.position.y, parallaxTarget.y, 3, dt);
     // Parallel camera translation rather than rotation preserves the mark's face.
-    render(); raf = requestAnimationFrame(tick);
+    frameDt=dt; render(); raf = requestAnimationFrame(tick);
   }
   function schedule(): void { if (canAnimate() && !raf) { last = 0; raf = requestAnimationFrame(tick); } }
   function resetPointer(): void { forceTarget = 0; parallaxTarget.set(0, 0); }
@@ -162,7 +204,7 @@ export async function createParticleLogo(host: HTMLElement, options: ParticleLog
     else schedule();
   }
   canvas.addEventListener('webglcontextlost', (event) => {
-    event.preventDefault(); lost = true; cancelAnimationFrame(raf); raf = 0;
+    event.preventDefault(); lost = true; parity=undefined; cancelAnimationFrame(raf); raf = 0;
     host.parentElement?.classList.remove('is-ready');
     options.onError?.(new Error('Graphics context lost; showing the original logo.'));
   }, { signal });
@@ -185,15 +227,28 @@ export async function createParticleLogo(host: HTMLElement, options: ParticleLog
   function destroy(): void {
     if (disposed) return;
     disposed = true; cancelAnimationFrame(raf); controller.abort(); observer.disconnect(); intersection.disconnect();
+    parity?.dispose(); parity=undefined;
     scene.remove(points); geometry.dispose(); material.dispose(); renderer.dispose(); renderer.forceContextLoss(); canvas.remove();
     if (window.__PARTICLE_LOGO__ === review) delete window.__PARTICLE_LOGO__;
   }
+  const validateAnchor=(id:number)=>{if(!Number.isInteger(id)||(id!==-1&&!anchorIds.includes(id)))throw new Error('Unknown numeric anchor ID');};
   const review: ParticleReview = {
+    getPositions:()=>sampled.positions.slice(), getAnchorIds:()=>[...anchorIds],
+    setAnchors:(mapping)=>{
+      const seen=new Set<number>();
+      for(const [index,id] of mapping) {if(!Number.isInteger(index)||index<0||index>=count||!Number.isSafeInteger(id)||id<=0||id>16777215||seen.has(id))throw new Error('Invalid or duplicate numeric anchor mapping');seen.add(id);}
+      anchorBuffer.array.fill(0);const sorted=[...mapping].sort((a,b)=>a[1]-b[1]);anchorParticles=sorted.map(p=>p[0]);anchorIds=sorted.map(p=>p[1]);
+      for(const [i,id] of sorted)anchorBuffer.setX(i,id);anchorBuffer.needsUpdate=true;screen=new Float32Array(sorted.length*2);gpuScreen=new Float32Array(sorted.length*2);render();
+    },
+    setActiveAnchor:(id)=>{validateAnchor(id);uniforms.uActiveAnchor.value=id;if(!canAnimate()&&!lost)render();},
+    setHoverAnchor:(id)=>{validateAnchor(id);uniforms.uHoverAnchor.value=id;if(!canAnimate()&&!lost)render();},
+    setInk:(color)=>{uniforms.uInk.value.set(color);if(!lost)render();},
     getState: () => ({ quality, renderer: rendererName, count, requested, elapsed, phase, reducedMotion: motion.matches,
       paused: userPaused || document.hidden || !inView || !active, frozen, disposed, progress: uniforms.uProgress.value,
       force: uniforms.uForce.value, pointer: uniforms.uPointer.value.toArray(), camera: camera.position.toArray(),
       width, height, worldWidth, worldHeight, dpr: renderer.getPixelRatio(), frame,
       sourceBounds: sampled.bounds, foreground: sampled.foreground, errors,
+      anchorIds:[...anchorIds], anchorPositions:Array.from(screen), gpuAnchorPositions:Array.from(gpuScreen), parityError, maxParityError, lost, rafScheduled:!!raf, ink:uniforms.uInk.value.getHexString(),
       render: { ...renderer.info.render }, memory: { ...renderer.info.memory },
     }), replay,
     seek: (seconds) => { elapsed = Math.max(0, seconds); render(); },

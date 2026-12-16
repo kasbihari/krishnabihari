@@ -1,0 +1,72 @@
+{
+  "checks": [
+    {
+      "name": "Permanent numeric IDs and localized published content",
+      "pass": true
+    },
+    {
+      "name": "All eight map uniquely at 4800 tier within actual K bounds",
+      "pass": true
+    },
+    {
+      "name": "Array reorder preserves full mapping at 4800",
+      "pass": true
+    },
+    {
+      "name": "Added unmappable item keeps IDs and Explore fallback at 4800",
+      "pass": true
+    },
+    {
+      "name": "Duplicate IDs rejected at 4800",
+      "pass": true
+    },
+    {
+      "name": "All eight map uniquely at 6500 tier within actual K bounds",
+      "pass": true
+    },
+    {
+      "name": "Array reorder preserves full mapping at 6500",
+      "pass": true
+    },
+    {
+      "name": "Added unmappable item keeps IDs and Explore fallback at 6500",
+      "pass": true
+    },
+    {
+      "name": "Duplicate IDs rejected at 6500",
+      "pass": true
+    },
+    {
+      "name": "All eight map uniquely at 12000 tier within actual K bounds",
+      "pass": true
+    },
+    {
+      "name": "Array reorder preserves full mapping at 12000",
+      "pass": true
+    },
+    {
+      "name": "Added unmappable item keeps IDs and Explore fallback at 12000",
+      "pass": true
+    },
+    {
+      "name": "Duplicate IDs rejected at 12000",
+      "pass": true
+    },
+    {
+      "name": "Immutable notifications on select switch and overlay exclusivity",
+      "pass": true
+    },
+    {
+      "name": "Hit test picks nearest dot, outside returns null",
+      "pass": true
+    },
+    {
+      "name": "Curated session questions stable, unique, all public",
+      "pass": true
+    },
+    {
+      "name": "Shared instruction graph preserves original simultaneous GLSL position math",
+      "pass": true
+    }
+  ]
+}

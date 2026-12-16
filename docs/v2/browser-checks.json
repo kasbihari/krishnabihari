@@ -1,0 +1,281 @@
+{
+  "checks": [
+    {
+      "name": "Eight published anchors mapped",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "One WebGL renderer plus separate 2D network/debug",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Exactly one visual RAF pending",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "GPU/CPU formation parity 0",
+      "pass": true,
+      "detail": "0.0012116056869560762"
+    },
+    {
+      "name": "GPU/CPU formation parity 1.7",
+      "pass": true,
+      "detail": "0.00195407844159938"
+    },
+    {
+      "name": "GPU/CPU formation parity 3.2",
+      "pass": true,
+      "detail": "0.003741430497205429"
+    },
+    {
+      "name": "GPU/CPU formation parity 5.4",
+      "pass": true,
+      "detail": "0.0012882837558650254"
+    },
+    {
+      "name": "GPU/CPU formation parity 8",
+      "pass": true,
+      "detail": "1.52587890625e-05"
+    },
+    {
+      "name": "Repulsion active and GPU/CPU parity",
+      "pass": true,
+      "detail": "6.103515625e-05"
+    },
+    {
+      "name": "Real pointer hover",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Real dot selection",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Selection switch updates same overlay",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Escape closes popup",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Keyboard selects anchor",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Keyboard focus restored",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Spatial arrow navigation",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "All published items reachable through Explore",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Only populated categories",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Explore opens ai-callbot",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Explore opens blackout",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Explore opens budget-buddy",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Explore opens sdg-dashboard",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Explore opens ai-engineering",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Explore opens software-engineering",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Explore opens backend-architecture",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Explore opens automation",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Offline questions public and unique",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Offline free text stays in chat with clear feedback",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Offline curated question opens matching popup, no chat",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Questions stable on reopen",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Overlay exclusivity contact",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Formspree correct request intercepted, no email",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Existing Formspree error UI",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "NL translation",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ES translation",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Light canvas ink updated",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "System theme follows OS",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Reduced motion frozen coherent formation",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Hidden page pauses shared tick",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Context-loss fallback and zero RAF",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Context restore remaps anchors",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Unmount disposes canvas and RAF",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Remount keeps memory counts and one RAF",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Outside blank canvas closes overlay",
+      "pass": false,
+      "detail": ""
+    },
+    {
+      "name": "desktop no overflow, name fits and Amsterdam font",
+      "pass": true,
+      "detail": "{'overflow': False, 'name': True, 'height': True, 'font': 'AmsterdamFour, \"Playfair Display\", Georgia, serif'}"
+    },
+    {
+      "name": "tablet no overflow, name fits and Amsterdam font",
+      "pass": true,
+      "detail": "{'overflow': False, 'name': True, 'height': True, 'font': 'AmsterdamFour, \"Playfair Display\", Georgia, serif'}"
+    },
+    {
+      "name": "phone no overflow, name fits and Amsterdam font",
+      "pass": true,
+      "detail": "{'overflow': False, 'name': True, 'height': True, 'font': 'AmsterdamFour, \"Playfair Display\", Georgia, serif'}"
+    },
+    {
+      "name": "narrow no overflow, name fits and Amsterdam font",
+      "pass": true,
+      "detail": "{'overflow': False, 'name': True, 'height': True, 'font': 'AmsterdamFour, \"Playfair Display\", Georgia, serif'}"
+    },
+    {
+      "name": "No unexpected browser errors",
+      "pass": true,
+      "detail": "['Failed to load resource: the server responded with a status of 503 (Service Unavailable)']"
+    },
+    {
+      "name": "Real touch selects dot",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "parity_samples": [
+    {
+      "time": 0,
+      "error": 0.0012116056869560762
+    },
+    {
+      "time": 1.7,
+      "error": 0.00195407844159938
+    },
+    {
+      "time": 3.2,
+      "error": 0.003741430497205429
+    },
+    {
+      "time": 5.4,
+      "error": 0.0012882837558650254
+    },
+    {
+      "time": 8,
+      "error": 1.52587890625e-05
+    }
+  ],
+  "formspree_requests_intercepted": 1,
+  "limitations": [
+    "Browser emulation, not physical Safari.",
+    "LOW software-renderer run; not hardware performance measurement."
+  ]
+}

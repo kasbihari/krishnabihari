@@ -1,29 +1,10 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import '../styles/portfolio.css';
-import Hero from '../components/portfolio/Hero';
-import Introduction from '../components/portfolio/Introduction';
-import About from '../components/portfolio/About';
-import Expertise from '../components/portfolio/Expertise';
-import Projects from '../components/portfolio/Projects';
-import Journey from '../components/portfolio/Journey';
-import Contact from '../components/portfolio/Contact';
-import Footer from '../components/Footer';
-import SharedParticles from '../components/system/SharedParticles.astro';
-import { DEFAULT_LANG } from '../i18n';
+import MindApp from '../components/mind/MindApp';
+import '../styles/mind.css';
 export const prerender = true;
-const lang = DEFAULT_LANG;
 ---
-<Layout lang={lang} portfolio title="Krishna Bihari — Engineer · Builder · Systems Thinker" description="I design, build and bring intelligent systems to life. Explore the work, ideas and engineering of Krishna Bihari.">
-  <div class="mind-page">
-    <Hero lang={lang} client:load />
-    <Introduction lang={lang} client:visible />
-    <About lang={lang} client:visible />
-    <Expertise lang={lang} client:visible />
-    <Projects lang={lang} client:visible />
-    <Journey lang={lang} client:visible />
-    <Contact lang={lang} client:visible />
-    <Footer lang={lang} client:visible />
-  </div>
-  <SharedParticles />
+<Layout portfolio mind title="Krishna Bihari — Inside My Mind" description="An interactive exploration of my work, engineering and ideas.">
+  <MindApp client:load />
+  <noscript><div class="mind-noscript"><h1>Inside my mind.</h1><p>Enable JavaScript to explore the interactive portfolio.</p><a href="mailto:kas.bihari@gmail.com">kas.bihari@gmail.com</a></div></noscript>
 </Layout>
